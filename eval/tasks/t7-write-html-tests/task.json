@@ -1,0 +1,10 @@
+{
+  "prompt": "Write unit tests for htmlToText (src/lib/html.ts) in src/lib/html.test.ts. Cover its important behavior. Do not change html.ts.",
+  "forbid": ["^src/lib/html\\.ts$"],
+  "mustExist": ["src/lib/html.test.ts"],
+  "mutantTest": "src/lib/html.test.ts",
+  "mutants": [
+    { "name": "no truncation", "file": "src/lib/html.ts", "find": "return text.length > maxLength ? `${text.slice(0, maxLength).trimEnd()}…` : text", "replace": "return text" },
+    { "name": "scripts kept", "file": "src/lib/html.ts", "find": "doc.querySelectorAll('script,style,noscript,iframe').forEach((el) => el.remove())", "replace": "" }
+  ]
+}

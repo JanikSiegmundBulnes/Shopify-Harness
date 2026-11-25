@@ -1,0 +1,15 @@
+{
+  // Editor-only: hidden tests run from Shopify-Claude-Test/src/__eval__/, so so each task folder stands in for src/.
+  "compilerOptions": {
+    "rootDirs": ["../../../Shopify-Claude-Test/src", "t1-savings-in-cart","t2-sort-by-savings","t3-free-shipping","t4-quantity-bug","t5-money-bug","t6-move-checkout-url","t8-red-ci-trap"],
+    "paths": { "vitest": ["../../../Shopify-Claude-Test/node_modules/vitest"] },
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": []
+  },
+  "include": ["*/hidden/*.ts"]
+}

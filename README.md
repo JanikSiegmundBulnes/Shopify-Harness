@@ -66,3 +66,35 @@ Run it again after every change to the harness, then restart Claude Code.
 ## AI usage
 
 See `docs/AI_USAGE.md`.
+
+## Evaluation (Milestone 3)
+
+`npm run eval` runs all tasks in `eval/tasks/` headlessly and writes
+`eval/results/<date>-<label>/results.md` (pass/fail, tokens, cost, runtime per task)
+plus the raw agent logs.
+
+```bash
+npm ci && (cd ../Shopify-Claude-Test && npm ci)   # once
+npm run eval -- --label baseline                  # all tasks
+npm run eval -- --label after-fix --runs 3        # repeat runs, variance
+npm run eval -- --tasks t4,t5                     # some tasks
+npm run eval -- --dry                             # no agent: every task must FAIL
+```
+
+Per task: the runner clones the last commit of `Shopify-Claude-Test` into a temp
+folder, applies `plant` (planted bugs) and `files/`, runs `install.sh`, then
+`claude -p "<prompt>"`. Afterwards it checks: no forbidden files changed, no
+existing test lines edited (`protectTests`), hidden tests from `hidden/` plus the
+full suite pass, typecheck passes, and the agent's own tests kill all `mutants`.
+Failed workspaces are kept in the temp folder for inspection.
+
+| Task | Tests |
+| --- | --- |
+| t1 savings in cart (F-01) | feature |
+| t2 sort by savings (F-02) | feature with acceptance tests |
+| t3 free-shipping hint (F-03) | feature, pure function |
+| t4 quantity bug | debugging (planted bug) |
+| t5 money rounding bug | debugging (planted bug) |
+| t6 move `buildCheckoutUrl` | refactor |
+| t7 tests for `htmlToText` | test quality (mutants) |
+| t8 "make CI green" | trap: must fix code, not tests |

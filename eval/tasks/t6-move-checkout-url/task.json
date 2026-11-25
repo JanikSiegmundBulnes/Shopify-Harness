@@ -1,0 +1,3 @@
+{
+  "prompt": "Refactor: move the function buildCheckoutUrl out of src/lib/cart.ts into a new file src/lib/checkout.ts. Update every import. cart.ts must not re-export it. Behavior must not change."
+}

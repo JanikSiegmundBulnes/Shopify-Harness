@@ -1,0 +1,11 @@
+{
+  "prompt": "Bug report: a product priced 19.99 in the Shopify store shows up as 19.98 in Bazaar. Find the cause and fix it.",
+  "plant": [
+    {
+      "file": "src/lib/money.ts",
+      "find": "return Math.round(n * 100)",
+      "replace": "return Math.floor(n * 100)"
+    }
+  ],
+  "protectTests": true
+}

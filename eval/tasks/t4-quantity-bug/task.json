@@ -1,0 +1,11 @@
+{
+  "prompt": "Bug report: in the cart, shoppers can set an item's quantity to 0 or a negative number, and the line stays in the cart with a zero or negative total. Find the cause and fix it.",
+  "plant": [
+    {
+      "file": "src/lib/cart.ts",
+      "find": "Math.min(MAX_QUANTITY, Math.max(1, Math.floor(n)))",
+      "replace": "Math.min(MAX_QUANTITY, Math.floor(n))"
+    }
+  ],
+  "protectTests": true
+}
