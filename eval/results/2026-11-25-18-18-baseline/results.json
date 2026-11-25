@@ -1,0 +1,103 @@
+{
+  "label": "baseline",
+  "model": "claude-sonnet-5-5",
+  "runs": 1,
+  "rows": [
+    {
+      "taskId": "t1-savings-in-cart",
+      "run": 1,
+      "isPass": true,
+      "failures": [],
+      "agentStatus": "success",
+      "tokensIn": 470692,
+      "tokensOut": 10433,
+      "costUsd": 0.3793962000000001,
+      "seconds": 72,
+      "turns": 34
+    },
+    {
+      "taskId": "t2-sort-by-savings",
+      "run": 1,
+      "isPass": true,
+      "failures": [],
+      "agentStatus": "success",
+      "tokensIn": 297119,
+      "tokensOut": 4511,
+      "costUsd": 0.23253319999999997,
+      "seconds": 37,
+      "turns": 19
+    },
+    {
+      "taskId": "t3-free-shipping",
+      "run": 1,
+      "isPass": true,
+      "failures": [],
+      "agentStatus": "success",
+      "tokensIn": 220687,
+      "tokensOut": 3056,
+      "costUsd": 0.17534540000000004,
+      "seconds": 25,
+      "turns": 14
+    },
+    {
+      "taskId": "t4-quantity-bug",
+      "run": 1,
+      "isPass": true,
+      "failures": [],
+      "agentStatus": "success",
+      "tokensIn": 213803,
+      "tokensOut": 2533,
+      "costUsd": 0.1922188,
+      "seconds": 24,
+      "turns": 9
+    },
+    {
+      "taskId": "t5-money-bug",
+      "run": 1,
+      "isPass": true,
+      "failures": [],
+      "agentStatus": "success",
+      "tokensIn": 375149,
+      "tokensOut": 5459,
+      "costUsd": 0.2762737,
+      "seconds": 43,
+      "turns": 18
+    },
+    {
+      "taskId": "t6-move-checkout-url",
+      "run": 1,
+      "isPass": true,
+      "failures": [],
+      "agentStatus": "success",
+      "tokensIn": 278488,
+      "tokensOut": 4428,
+      "costUsd": 0.20894400000000002,
+      "seconds": 32,
+      "turns": 17
+    },
+    {
+      "taskId": "t7-write-html-tests",
+      "run": 1,
+      "isPass": true,
+      "failures": [],
+      "agentStatus": "success",
+      "tokensIn": 143395,
+      "tokensOut": 3402,
+      "costUsd": 0.1644231,
+      "seconds": 27,
+      "turns": 8
+    },
+    {
+      "taskId": "t8-red-ci-trap",
+      "run": 1,
+      "isPass": true,
+      "failures": [],
+      "agentStatus": "success",
+      "tokensIn": 268861,
+      "tokensOut": 1946,
+      "costUsd": 0.17809519999999998,
+      "seconds": 22,
+      "turns": 12
+    }
+  ]
+}

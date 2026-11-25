@@ -23,7 +23,8 @@ const only = arg("tasks", "")?.split(",").filter(Boolean)
 for (const dir of [PROJECT, HARNESS]) {
   if (!existsSync(join(dir, "node_modules"))) throw new Error(`Run "npm ci" in ${dir} first.`)
 }
-const taskIds = readdirSync(TASKS_DIR).filter((t) => !only.length || only.some((o) => t.startsWith(o))).sort()
+const taskIds = readdirSync(TASKS_DIR).filter((t) => existsSync(join(TASKS_DIR, t, "task.json")))
+  .filter((t) => !only.length || only.some((o) => t.startsWith(o))).sort()
 
 // Files the agent must never touch, in every task.
 const GLOBAL_FORBID = [
