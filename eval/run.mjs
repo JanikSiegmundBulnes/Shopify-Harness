@@ -78,6 +78,7 @@ function runAgent(ws, task, logPath) {
     costUsd: result.total_cost_usd ?? 0,
     seconds: Math.round((result.duration_ms ?? Date.now() - started) / 1000),
     turns: result.num_turns ?? 0,
+    denied: result.permission_denials?.length ?? 0,
   }
 }
 
@@ -127,7 +128,7 @@ for (const taskId of taskIds) {
     process.stdout.write(`${taskId} run ${run}/${runs} ... `)
     const ws = prepare(taskId, task)
     const stats = isDry
-      ? { agentStatus: "dry", tokensIn: 0, tokensOut: 0, costUsd: 0, seconds: 0, turns: 0 }
+      ? { agentStatus: "dry", tokensIn: 0, tokensOut: 0, costUsd: 0, seconds: 0, turns: 0, denied: 0 }
       : runAgent(ws, task, join(outDir, "logs", `${taskId}-run${run}.jsonl`))
     const failures = check(ws, taskId, task)
     const isPass = failures.length === 0
@@ -145,12 +146,13 @@ const md = [
   "",
   `Model: ${model} · runs per task: ${runs} · date: ${new Date().toISOString()}`,
   "",
-  "| Task | Run | Result | Agent | Turns | Tokens in | Tokens out | Cost (USD) | Runtime (s) | Failed checks |",
-  "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
-  ...rows.map((r) => `| ${r.taskId} | ${r.run} | ${r.isPass ? "PASS" : "FAIL"} | ${r.agentStatus} | ${r.turns} | ${r.tokensIn} | ${r.tokensOut} | ${r.costUsd.toFixed(3)} | ${r.seconds} | ${r.failures.join("; ").replace(/\|/g, "/")} |`),
+  "| Task | Run | Result | Agent | Turns | Denied | Tokens in | Tokens out | Cost (USD) | Runtime (s) | Failed checks |",
+  "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+  ...rows.map((r) => `| ${r.taskId} | ${r.run} | ${r.isPass ? "PASS" : "FAIL"} | ${r.agentStatus} | ${r.turns} | ${r.denied} | ${r.tokensIn} | ${r.tokensOut} | ${r.costUsd.toFixed(3)} | ${r.seconds} | ${r.failures.join("; ").replace(/\|/g, "/")} |`),
   "",
   `**Success rate:** ${passed}/${rows.length} (${Math.round((100 * passed) / rows.length)} %)`,
   `**Total cost:** $${sum("costUsd").toFixed(2)} · **avg per run:** $${(sum("costUsd") / rows.length).toFixed(3)}`,
+  `**Avg turns:** ${(sum("turns") / rows.length).toFixed(1)} · **blocked tool calls:** ${sum("denied")}`,
   `**Total tokens:** ${sum("tokensIn")} in / ${sum("tokensOut")} out`,
   `**Total runtime:** ${sum("seconds")} s · **avg per run:** ${Math.round(sum("seconds") / rows.length)} s`,
   "",

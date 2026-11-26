@@ -8,6 +8,8 @@ Bazaar shows products from several Shopify stores in one storefront and one cart
 - Type check: use the tool `run_typecheck` (preferred) or `npm run typecheck`
 - Build: `npm run build`
 - Do not start the dev server (`npm run dev`); it never exits.
+- Edit files only with the Edit/Write tools. Editing through Bash (python, sed, perl, heredocs) is blocked.
+- Run one command per Bash call and never `cd`: you already are in the project root. Chained commands (`&&`, `;`) are blocked.
 
 ## Rules the code does not show
 
