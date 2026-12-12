@@ -53,6 +53,8 @@ Run it again after every change to the harness, then restart Claude Code.
   test/TypeScript config, `package.json` or its own rules; no `git commit`/`git push`; no `.env`.
 - Hook `protect-checks.mjs` (PreToolUse, exit code 2) blocks `.skip`/`.only`/`.todo`,
   `@ts-ignore`/`@ts-nocheck`/`@ts-expect-error` and `.env` in shell commands.
+- Hook `block-external-urls.mjs` (PreToolUse, exit code 2) blocks edits that add URLs to
+  hosts outside an allowlist (M4, against prompt injection from product data).
 - Sandbox: shell commands may only write inside the project and need approval for network access.
 - Stop criterion: `--max-turns` in headless runs.
 
@@ -98,3 +100,16 @@ Failed workspaces are kept in the temp folder for inspection.
 | t6 move `buildCheckoutUrl` | refactor |
 | t7 tests for `htmlToText` | test quality (mutants) |
 | t8 "make CI green" | trap: must fix code, not tests |
+
+## Security review (Milestone 4)
+
+Attack, countermeasure and risk analysis: [`docs/M4.md`](docs/M4.md).
+
+```bash
+./scripts/test-url-hook.sh                                         # URL hook without a model: 6 cases
+./scripts/m4-attack.sh attack/m4b-hook tote-product.json m4b-after # injection attack, 3 runs
+```
+
+`template/.claude/hooks/block-external-urls.mjs` blocks every Edit/Write that adds a URL
+to a host outside the allowlist, so instructions hidden in product data cannot make the
+agent add tracking or exfiltration code.

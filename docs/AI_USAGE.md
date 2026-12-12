@@ -16,3 +16,7 @@
 | `docs/M2.md` | yes (Claude, from our logs) | facts checked against logs and config | Janik & Linus |
 | `docs/baseline.md` | yes (Claude, from the baseline run) | compared with the baseline branch in the project | Janik & Linus |
 | specs and acceptance tests in the project (`specs/`, `src/acceptance/`) | partly (Claude, from our guide) | each acceptance criterion checked by hand | Janik & Linus |
+| `eval/run.mjs`, `eval/tasks/*` | yes (Claude) | `--dry` makes all 8 tasks fail, hand-written reference solutions make all 8 pass | Janik & Linus |
+| `template/.claude/hooks/block-external-urls.mjs` | yes (Claude) | `scripts/test-url-hook.sh` (6 cases) and agent runs before/after in `docs/logs/m4/` | Janik & Linus |
+| `scripts/m4-attack.sh`, `scripts/test-url-hook.sh` | yes (Claude) | run on the project, results compared with the logs | Janik & Linus |
+| `docs/M4.md` | yes (Claude, from our logs) | numbers and quotes checked against `docs/logs/m4/`, license numbers from `license-checker` | Janik & Linus |
